@@ -1,0 +1,12 @@
+# Demo PWA de TCGask. Pensado para el mismo servidor donde corre la API:
+# con red del host, nginx llega al gateway en 127.0.0.1:8240 (GATEWAY_BIND=127.0.0.1)
+# y escucha en 127.0.0.1:8250 para que lo publique Cloudflare Tunnel.
+services:
+  pwa:
+    build: .
+    image: tcgask/pwa:latest
+    network_mode: host
+    environment:
+      LISTEN: ${PWA_LISTEN:-127.0.0.1:8250}
+      API_UPSTREAM: ${API_UPSTREAM:-http://127.0.0.1:8240}
+    restart: unless-stopped

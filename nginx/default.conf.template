@@ -1,0 +1,35 @@
+# Sirve la PWA y reenvía la API al gateway de TCGask, para que la app y la API
+# compartan origen (la API no necesita CORS).
+server {
+    listen ${LISTEN};
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Fotos para POST /cards/scan (la API acepta hasta 5 MB).
+    client_max_body_size 6m;
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy same-origin always;
+    add_header Permissions-Policy "camera=(self)" always;
+
+    # API, documentación y esquema OpenAPI -> gateway.
+    location ~ ^/(api/|docs|openapi\.json|redoc) {
+        proxy_pass ${API_UPSTREAM};
+        proxy_set_header Host $proxy_host;
+        proxy_ssl_server_name on;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 30s;
+        # CF-Connecting-IP (IP real detrás de Cloudflare Tunnel) pasa tal cual al gateway.
+    }
+
+    # Archivos de la app: sin caché larga para que las actualizaciones lleguen;
+    # el service worker se encarga del modo sin conexión.
+    location / {
+        try_files $uri $uri/ /index.html;
+        add_header Cache-Control "no-cache" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Permissions-Policy "camera=(self)" always;
+    }
+}
