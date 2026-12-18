@@ -1,17 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#E3350D"/>
-  <g fill="none" stroke-linecap="round" stroke-width="30">
-    <g stroke="#8f1d06" opacity=".45" transform="translate(6 8)">
-      <path d="M96 176v-50q0-30 30-30h50M336 96h50q30 0 30 30v50M416 336v50q0 30-30 30h-50M176 416h-50q-30 0-30-30v-50"/>
-    </g>
-    <path stroke="#fff" d="M96 176v-50q0-30 30-30h50M336 96h50q30 0 30 30v50M416 336v50q0 30-30 30h-50M176 416h-50q-30 0-30-30v-50"/>
+  <rect width="512" height="512" fill="#FFB3B5"/>
+  <g fill="none" stroke="#5C1A26" stroke-width="28" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 186v-38q0-28 28-28h38M326 120h38q28 0 28 28v38M392 326v38q0 28-28 28h-38M186 392h-38q-28 0-28-28v-38"/>
+    <rect x="196" y="172" width="120" height="168" rx="16"/>
+    <path d="M226 290h60"/>
   </g>
-  <g transform="rotate(-8 256 256)">
-    <rect x="171" y="141" width="170" height="236" rx="18" fill="#8f1d06" opacity=".4" transform="translate(6 8)"/>
-    <rect x="171" y="141" width="170" height="236" rx="18" fill="#fff"/>
-    <rect x="186" y="156" width="140" height="206" rx="10" fill="#FFCB05"/>
-    <circle cx="256" cy="259" r="54" fill="#fff" stroke="#222" stroke-width="9"/>
-    <path d="M202 259a54 54 0 0 1 108 0z" fill="#E3350D" stroke="#222" stroke-width="9" stroke-linejoin="round"/>
-    <circle cx="256" cy="259" r="17" fill="#fff" stroke="#222" stroke-width="9"/>
-  </g>
+  <circle cx="256" cy="232" r="22" fill="#5C1A26"/>
 </svg>
