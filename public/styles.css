@@ -183,6 +183,7 @@ label { display: flex; flex-direction: column; gap: 6px; font-size: .82rem; colo
 .tile { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 8px 8px 12px; border: 0; border-radius: var(--radius-m); background: var(--surface-container); color: var(--on-surface); text-align: left; cursor: pointer; }
 .tile:active { filter: brightness(1.1); }
 .tile img, .noimg { width: 100%; aspect-ratio: 63 / 88; border-radius: 8px; object-fit: cover; background: var(--surface-high); margin-bottom: 6px; }
+.card-back { object-fit: contain !important; background: transparent !important; }
 .noimg { display: grid; place-items: center; color: var(--on-surface-variant); font-size: .75rem; }
 .tile strong { font-size: .92rem; font-weight: 500; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tile small { color: var(--on-surface-variant); font-size: .76rem; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -39,7 +39,10 @@ const shortDate = (v) => (v ? new Date(v).toLocaleDateString("es-MX", { dateStyl
 // TCGdex da las URLs de imagen sin calidad ni extensión.
 const cardImg = (url, q = "low") => (url ? `${url}/${q}.webp` : "");
 const setImg = (url) => (url ? `${url}.png` : "");
-const imgTag = (src, alt) => (src ? `<img loading="lazy" src="${esc(src)}" alt="${esc(alt || "")}">` : `<div class="noimg">Sin imagen</div>`);
+// Si la carta no tiene imagen en TCGdex se muestra el reverso de carta.
+const CARD_BACK = "img/card-back.svg";
+const backTag = (alt) => `<img class="card-back" src="${CARD_BACK}" alt="${esc(alt ? `${alt} (sin imagen)` : "Sin imagen")}" title="Sin imagen en TCGdex">`;
+const imgTag = (src, alt) => (src ? `<img loading="lazy" src="${esc(src)}" alt="${esc(alt || "")}">` : backTag(alt));
 const loadingHtml = (t) => `<div class="loading"><span class="spinner"></span>${esc(t)}</div>`;
 const ICONS = {
   cards: `<svg viewBox="0 0 24 24"><rect x="4" y="3" width="12" height="16" rx="2" transform="rotate(-8 10 11)"/><rect x="8" y="5" width="12" height="16" rx="2"/></svg>`,
@@ -253,7 +256,7 @@ function renderDetail(c, prices, lang, rec) {
 
   $("#sheetBody").innerHTML = `
     <div class="detail-top">
-      ${c.image ? `<img src="${esc(cardImg(c.image, "high"))}" alt="${esc(c.name)}">` : `<div class="noimg">Sin imagen</div>`}
+      ${c.image ? `<img src="${esc(cardImg(c.image, "high"))}" alt="${esc(c.name)}">` : backTag(c.name)}
       <div>
         <h2>${esc(c.name)}</h2>
         <div class="sub">${esc(c.set || c.set_id)} · ${esc(c.number || "")}<br><code>${esc(c.id)}</code></div>
@@ -458,7 +461,7 @@ function renderSets() {
   const q = $("#setsFilter").value.trim().toLowerCase();
   const items = state.sets.items.filter((s) => !q || `${s.name} ${s.id}`.toLowerCase().includes(q));
   $("#setsGrid").innerHTML = items.length ? items.map((s) => `
-    <button class="tile" data-set="${esc(s.id)}">
+    <button class="tile set-tile" data-set="${esc(s.id)}">
       ${s.logo ? `<img loading="lazy" src="${esc(setImg(s.logo))}" alt="">` : `<div class="noimg">${esc(s.id)}</div>`}
       <strong>${esc(s.name)}</strong><small>${esc(s.id)} · ${esc(s.card_count ?? "?")} cartas</small>
     </button>`).join("") : `<p class="empty">Sin expansiones.</p>`;
@@ -637,7 +640,7 @@ function renderTray(pendingThumb) {
     if (s.status === "pending") return `<div class="scan-item pending">${pendingThumb && i === 0 ? `<img src="${pendingThumb}" alt="">` : `<span class="thumb"></span>`}<div><b>Identificando…</b><small>Un momento</small></div></div>`;
     if (s.status === "failed") return `<div class="scan-item failed"><span class="thumb"></span><div><b>${esc(s.error)}</b><small>Intenta otra foto</small></div></div>`;
     return `<button class="scan-item" data-card="${esc(s.card_id)}" data-lang="${esc(s.lang)}">
-      ${s.image ? `<img src="${esc(cardImg(s.image))}" alt="">` : `<span class="thumb"></span>`}
+      ${s.image ? `<img src="${esc(cardImg(s.image))}" alt="">` : `<img src="${CARD_BACK}" alt="">`}
       <div><b>${esc(s.name)}</b><small>${esc(s.number || "")} · <span class="ok">${s.usd != null ? fmt(s.usd, "USD") : "sin precio"}</span></small></div></button>`;
   }).join("");
 }
@@ -831,15 +834,21 @@ window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); inst
 $("#installBtn").addEventListener("click", async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $("#installBox").hidden = true; });
 window.addEventListener("appinstalled", () => { $("#installBox").hidden = true; toast("¡TCGask instalada!", "ok"); });
 
-// Si TCGdex no tiene la imagen, se muestra un recuadro en lugar del ícono roto.
+// Si la imagen de TCGdex no carga, se muestra el reverso de carta.
 document.addEventListener("error", (e) => {
   const img = e.target;
-  if (img.tagName !== "IMG" || img.id === "frozen" || !img.closest(".tile, .detail-top, .scan-item")) return;
-  const inTray = !!img.closest(".scan-item");
-  const ph = document.createElement(inTray ? "span" : "div");
-  ph.className = inTray ? "thumb" : "noimg";
-  if (!inTray) ph.textContent = "Sin imagen";
-  img.replaceWith(ph);
+  if (img.tagName !== "IMG" || img.id === "frozen" || img.classList.contains("card-back")) return;
+  if (img.closest(".set-tile")) { // logo de expansión: recuadro con el id
+    const ph = document.createElement("div");
+    ph.className = "noimg";
+    ph.textContent = img.closest(".set-tile").dataset.set;
+    img.replaceWith(ph);
+    return;
+  }
+  if (!img.closest(".tile, .detail-top, .scan-item")) return;
+  img.classList.add("card-back");
+  img.removeAttribute("loading");
+  img.src = CARD_BACK;
 }, true);
 
 // Accesos rápidos de Mis cartas
