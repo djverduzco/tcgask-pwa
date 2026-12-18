@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>TCGask · Cartas Pokémon</title>
   <meta name="description" content="Escanea cartas de Pokémon TCG, consulta sus precios y lleva tu colección.">
-  <meta name="theme-color" content="#E3350D">
+  <meta name="theme-color" content="#201A1A" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFF8F7" media="(prefers-color-scheme: light)">
+  <meta name="color-scheme" content="light dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="TCGask">
@@ -19,25 +21,31 @@
 
     <!-- ============ MIS CARTAS ============ -->
     <section id="view-cartas" class="view" data-title="Mis cartas">
-      <header class="hero">
-        <div class="hero-top">
-          <h1>Mis cartas</h1>
-          <button class="icon-btn light" id="refreshPrices" title="Actualizar precios" aria-label="Actualizar precios">
-            <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>
-          </button>
-        </div>
-        <div class="dex">
-          <div class="dex-total">
-            <small>Valor de la colección</small>
-            <strong id="colTotal">$0.00</strong>
-            <span id="colTotalEur" class="dex-sub"></span>
-          </div>
-          <div class="dex-stats">
-            <div><b id="colCount">0</b><small>cartas</small></div>
-            <div><b id="colUnique">0</b><small>distintas</small></div>
-          </div>
-        </div>
+      <header class="top">
+        <h1>Mis cartas</h1>
+        <button class="icon-btn" id="refreshPrices" title="Actualizar precios" aria-label="Actualizar precios">
+          <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>
+        </button>
       </header>
+      <div class="dex">
+        <div class="dex-total">
+          <small>Valor de la colección</small>
+          <strong id="colTotal">$0.00</strong>
+          <span id="colTotalEur" class="dex-sub"></span>
+        </div>
+        <div class="dex-stats">
+          <div><b id="colCount">0</b><small>cartas</small></div>
+          <div><b id="colUnique">0</b><small>distintas</small></div>
+        </div>
+      </div>
+      <h2 class="section">Acciones</h2>
+      <div class="actions">
+        <a class="action" href="#escanear"><svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="9" y="8" width="6" height="8" rx="1"/></svg>Escanear</a>
+        <a class="action" href="#buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscar</a>
+        <button class="action" id="actSets"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Expansiones</button>
+        <button class="action" id="actRefresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>Precios</button>
+      </div>
+      <h2 class="section">Mi colección</h2>
       <div class="toolbar">
         <input id="colFilter" class="pill-input" placeholder="Filtrar mi colección…" autocomplete="off">
         <select id="colSort" class="pill-select" aria-label="Ordenar">
@@ -52,7 +60,7 @@
 
     <!-- ============ BÚSQUEDA ============ -->
     <section id="view-buscar" class="view hidden" data-title="Búsqueda">
-      <header class="bar">
+      <header class="top">
         <h1>Búsqueda</h1>
         <div class="seg" role="tablist">
           <button class="seg-btn active" data-mode="cartas">Cartas</button>
@@ -100,7 +108,7 @@
     <section id="view-escanear" class="view scan-view hidden" data-title="Escanear">
       <div class="scan-top">
         <button class="lang-pill" id="scanLangBtn" aria-label="Idioma de la carta">
-          <span class="ball"></span><span id="scanLangText">Cartas en español</span> ▾
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span id="scanLangText">Cartas en español</span>
         </button>
         <button class="icon-btn" id="scanHelp" aria-label="Cómo escanear">?</button>
       </div>
@@ -123,7 +131,7 @@
 
       <div class="scan-tray">
         <div class="tray-head">
-          <span>Escaneos recientes <button class="mini" id="clearScans">LIMPIAR</button></span>
+          <span>Escaneos recientes <button class="mini" id="clearScans">Limpiar</button></span>
           <span class="total-chip" id="scanTotal">$0.00 total</span>
         </div>
         <div class="tray" id="tray"><p class="tray-empty">Aún no has escaneado cartas.</p></div>
@@ -142,7 +150,7 @@
 
     <!-- ============ AJUSTES ============ -->
     <section id="view-ajustes" class="view hidden" data-title="Ajustes">
-      <header class="bar"><h1>Ajustes</h1></header>
+      <header class="top"><h1>Ajustes</h1></header>
 
       <div class="card-box" id="installBox" hidden>
         <div class="row-between">
@@ -223,26 +231,26 @@
         <p class="muted small">La colección se guarda en este dispositivo.</p>
       </div>
 
-      <p class="about">TCGask · datos de <a href="https://tcgdex.dev" target="_blank" rel="noopener">TCGdex</a>, precios de TCGplayer (USD) y Cardmarket (EUR).<br>Proyecto escolar sin relación con The Pokémon Company ni Nintendo.</p>
+      <p class="about">TCGask (demo) · datos de <a href="https://tcgdex.dev" target="_blank" rel="noopener">TCGdex</a>, precios de TCGplayer (USD) y Cardmarket (EUR).<br>Proyecto escolar sin relación con The Pokémon Company ni Nintendo.</p>
     </section>
   </div>
 
   <!-- Navegación inferior -->
   <nav class="tabbar" aria-label="Secciones">
     <a href="#cartas" data-view="cartas">
-      <svg viewBox="0 0 24 24"><rect x="4" y="3" width="12" height="16" rx="2" transform="rotate(-8 10 11)"/><rect x="8" y="5" width="12" height="16" rx="2"/></svg>
+      <span class="ind"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="12" height="16" rx="2" transform="rotate(-8 10 11)"/><rect x="8" y="5" width="12" height="16" rx="2"/></svg></span>
       <span>Mis cartas</span>
     </a>
     <a href="#buscar" data-view="buscar">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <span class="ind"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
       <span>Búsqueda</span>
     </a>
-    <a href="#escanear" data-view="escanear" class="scan-tab">
-      <span class="scan-fab" aria-hidden="true"><i></i></span>
+    <a href="#escanear" data-view="escanear">
+      <span class="ind"><svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="9" y="8" width="6" height="8" rx="1"/></svg></span>
       <span>Escanear</span>
     </a>
     <a href="#ajustes" data-view="ajustes">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <span class="ind"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
       <span>Ajustes</span>
     </a>
   </nav>

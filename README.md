@@ -1,7 +1,11 @@
 # TCGask PWA (demo)
 
-Demo de una PWA con estilo Pokémon que consume la [API de TCGask](https://github.com/djverduzco/TCGask-API).
+Demo de una PWA que consume la [API de TCGask](https://github.com/djverduzco/TCGask-API).
 Es un cliente aparte: la API no se modifica.
+
+Diseño simple inspirado en LocalSend (Material 3), en claro u oscuro según el sistema. En Chrome
+instalado en escritorio (Windows, macOS, Linux, ChromeOS) toma el color de acento del sistema
+(`AccentColor`); en Android Chrome todavía no lo expone, así que ahí usa una paleta rosa/vino tipo LocalSend.
 
 HTML, CSS y JavaScript sin dependencias ni compilación. Se puede instalar desde Chrome
 (computadora y Android) y funciona sin conexión para lo que ya se cargó; la API siempre va a la red.
@@ -27,7 +31,6 @@ qué pasó en palabras simples, el detalle del servidor, el `X-Request-ID` y la 
 (reintentar, ir a Ajustes, tomar otra foto; en 429 espera el `Retry-After`). Cubre 400, 401, 404, 413, 422,
 429, 5xx, sin internet y API inalcanzable.
 
-![Errores](docs/errores.png)
 
 ## Cómo funciona con la API
 

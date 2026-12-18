@@ -40,7 +40,11 @@ const shortDate = (v) => (v ? new Date(v).toLocaleDateString("es-MX", { dateStyl
 const cardImg = (url, q = "low") => (url ? `${url}/${q}.webp` : "");
 const setImg = (url) => (url ? `${url}.png` : "");
 const imgTag = (src, alt) => (src ? `<img loading="lazy" src="${esc(src)}" alt="${esc(alt || "")}">` : `<div class="noimg">Sin imagen</div>`);
-const loadingHtml = (t) => `<div class="loading"><span class="ball-big"></span>${esc(t)}</div>`;
+const loadingHtml = (t) => `<div class="loading"><span class="spinner"></span>${esc(t)}</div>`;
+const ICONS = {
+  cards: `<svg viewBox="0 0 24 24"><rect x="4" y="3" width="12" height="16" rx="2" transform="rotate(-8 10 11)"/><rect x="8" y="5" width="12" height="16" rx="2"/></svg>`,
+  search: `<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>`,
+};
 const CARD_ID = /^[a-z0-9.]+-[a-z0-9.]+$/i;
 
 // Colores de tipo (TCGdex devuelve el nombre en el idioma pedido).
@@ -98,35 +102,16 @@ async function api(path, { method = "GET", query, body, form, auth = true } = {}
 }
 
 /* ================= Pantalla de error ================= */
-// Mascota original (pokébola con cara) con una expresión por tipo de error.
+// Ícono por tipo de error (trazos estilo Material Symbols).
 function mascot(mood) {
-  const eyes = {
-    confused: `<circle cx="78" cy="104" r="9" fill="#1b1f2e"/><circle cx="122" cy="104" r="9" fill="#1b1f2e"/><circle cx="81" cy="101" r="3" fill="#fff"/><circle cx="125" cy="101" r="3" fill="#fff"/>`,
-    dizzy: `<path d="M70 96l16 16M86 96l-16 16M114 96l16 16M130 96l-16 16" stroke="#1b1f2e" stroke-width="6" stroke-linecap="round"/>`,
-    sleep: `<path d="M68 106q10 8 20 0M112 106q10 8 20 0" stroke="#1b1f2e" stroke-width="6" fill="none" stroke-linecap="round"/>`,
-    sad: `<circle cx="78" cy="106" r="8" fill="#1b1f2e"/><circle cx="122" cy="106" r="8" fill="#1b1f2e"/><path d="M66 90l18 6M134 90l-18 6" stroke="#1b1f2e" stroke-width="5" stroke-linecap="round"/>`,
-    lock: `<circle cx="78" cy="104" r="9" fill="#1b1f2e"/><circle cx="122" cy="104" r="9" fill="#1b1f2e"/>`,
-  }[mood] || "";
-  const mouth = { sleep: `<ellipse cx="100" cy="138" rx="7" ry="5" fill="#1b1f2e"/>`, sad: `<path d="M86 142q14-12 28 0" stroke="#1b1f2e" stroke-width="5" fill="none" stroke-linecap="round"/>` }[mood]
-    || `<path d="M88 138q12 8 24 0" stroke="#1b1f2e" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-  const extra = {
-    confused: `<text x="150" y="58" class="m-q">?</text><text x="28" y="74" class="m-q m-q2">?</text>`,
-    dizzy: `<g class="m-stars"><text x="150" y="56" class="m-s">✦</text><text x="36" y="60" class="m-s">✦</text><text x="96" y="34" class="m-s">✦</text></g>`,
-    sleep: `<text x="146" y="62" class="m-z">z</text><text x="162" y="42" class="m-z m-z2">Z</text>`,
-    sad: `<path d="M140 96q6 10 0 16q-6-6 0-16z" fill="#5aa9ff"/>`,
-    lock: `<g transform="translate(140 30)"><rect x="0" y="18" width="34" height="28" rx="6" fill="#FFCB05" stroke="#1b1f2e" stroke-width="4"/><path d="M7 18v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#1b1f2e" stroke-width="4"/></g>`,
-  }[mood] || "";
-  return `<svg class="mascot" viewBox="0 0 200 200" aria-hidden="true">
-    <ellipse cx="100" cy="186" rx="52" ry="8" fill="rgb(0 0 0 / .12)"/>
-    <g class="m-body">
-      <circle cx="100" cy="112" r="70" fill="#fff" stroke="#1b1f2e" stroke-width="6"/>
-      <path d="M30 112a70 70 0 0 1 140 0z" fill="#E3350D" stroke="#1b1f2e" stroke-width="6" stroke-linejoin="round"/>
-      <rect x="30" y="106" width="140" height="12" fill="#1b1f2e"/>
-      <circle cx="100" cy="112" r="15" fill="#fff" stroke="#1b1f2e" stroke-width="6"/>
-      <g transform="translate(0 38)">${eyes}</g>
-      <g transform="translate(0 26)">${mouth}</g>
-      <ellipse cx="58" cy="156" rx="9" ry="5" fill="#ffb3a7" opacity=".8"/><ellipse cx="142" cy="156" rx="9" ry="5" fill="#ffb3a7" opacity=".8"/>
-    </g>${extra}</svg>`;
+  const paths = {
+    confused: `<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>`,
+    dizzy: `<path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><path d="M3 3l18 18"/>`,
+    sleep: `<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M5 3 2 6M19 3l3 3"/>`,
+    sad: `<path d="M12 3 2 20h20z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>`,
+    lock: `<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.2" fill="currentColor"/>`,
+  };
+  return `<span class="err-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${paths[mood] || paths.confused}</svg></span>`;
 }
 
 // Qué pasó, por código de error (título, descripción y expresión de la mascota).
@@ -369,8 +354,8 @@ function renderCollection() {
       <span class="price">${c.usd != null ? fmt(c.usd, "USD") : "Sin precio"}</span>
     </button>`).join("")
     : col.length ? `<p class="empty">Ninguna carta coincide con «${esc(q)}».</p>`
-    : `<div class="empty"><span class="ball-big"></span>Tu colección está vacía.<br>Escanea o busca cartas para agregarlas.
-        <br><a class="btn red" href="#escanear">Escanear mi primera carta</a></div>`;
+    : `<div class="empty"><span class="empty-ico">${ICONS.cards}</span>Tu colección está vacía.<br>Escanea o busca cartas para agregarlas.
+        <br><a class="btn primary" href="#escanear">Escanear mi primera carta</a></div>`;
 }
 $("#colFilter").addEventListener("input", renderCollection);
 $("#colSort").addEventListener("change", renderCollection);
@@ -434,7 +419,7 @@ async function runSearch() {
     $(".loading", grid)?.remove();
     state.search.total = data.total;
     $("#searchMeta").textContent = `${data.total} carta${data.total === 1 ? "" : "s"}`;
-    if (!data.results.length && page === 1) grid.innerHTML = `<div class="empty"><span class="ball-big"></span>No se encontraron cartas.</div>`;
+    if (!data.results.length && page === 1) grid.innerHTML = `<div class="empty"><span class="empty-ico">${ICONS.search}</span>No se encontraron cartas.</div>`;
     grid.insertAdjacentHTML("beforeend", data.results.map((c) => `
       <button class="tile" data-card="${esc(c.id)}" data-lang="${esc(params.lang)}">
         ${imgTag(cardImg(c.image), c.name)}
@@ -857,7 +842,16 @@ document.addEventListener("error", (e) => {
   img.replaceWith(ph);
 }, true);
 
+// Accesos rápidos de Mis cartas
+$("#actSets").addEventListener("click", () => { location.hash = "buscar"; $('.seg-btn[data-mode="sets"]').click(); });
+$("#actRefresh").addEventListener("click", () => $("#refreshPrices").click());
+
 /* ================= Inicio ================= */
+// Material You: usar el color de acento del sistema solo donde Chrome lo expone de verdad
+// (app instalada en escritorio). En Android o en una pestaña devolvería un color fijo.
+const installed = matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: window-controls-overlay)").matches;
+if (installed && !/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("use-accent");
+
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
