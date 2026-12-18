@@ -40,7 +40,7 @@ const shortDate = (v) => (v ? new Date(v).toLocaleDateString("es-MX", { dateStyl
 const cardImg = (url, q = "low") => (url ? `${url}/${q}.webp` : "");
 const setImg = (url) => (url ? `${url}.png` : "");
 // Si la carta no tiene imagen en TCGdex se muestra el reverso de carta.
-const CARD_BACK = "img/card-back.svg";
+const CARD_BACK = "img/card-back.webp";
 const backTag = (alt) => `<img class="card-back" src="${CARD_BACK}" alt="${esc(alt ? `${alt} (sin imagen)` : "Sin imagen")}" title="Sin imagen en TCGdex">`;
 const imgTag = (src, alt) => (src ? `<img loading="lazy" src="${esc(src)}" alt="${esc(alt || "")}">` : backTag(alt));
 const loadingHtml = (t) => `<div class="loading"><span class="spinner"></span>${esc(t)}</div>`;
